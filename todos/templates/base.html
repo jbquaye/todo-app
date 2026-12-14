@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do Lists</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 16px; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    input, button { font-size: 1rem; padding: 8px; margin: 4px 0; }
+    .errorlist { color: #b00020; padding-left: 16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>My To-Do Lists</strong>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        {{ user.username }} <button type="submit">Log out</button>
+      </form>
+    {% endif %}
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>
