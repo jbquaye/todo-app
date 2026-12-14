@@ -9,17 +9,21 @@
 </form>
 
 {% if lists %}
-  <ul>
+  <ul class="cards">
     {% for todo_list in lists %}
-      <li>
-        <strong><a href="{% url 'list_detail' todo_list.pk %}">{{ todo_list.name }}</a></strong>
-        ({{ todo_list.open_count }} open)
-        <a href="{% url 'rename_list' todo_list.pk %}">Rename</a>
-        <a href="{% url 'delete_list' todo_list.pk %}">Delete</a>
+      <li class="card">
+        <div>
+          <strong><a href="{% url 'list_detail' todo_list.pk %}">{{ todo_list.name }}</a></strong><br>
+          <span class="muted">{{ todo_list.open_count }} open</span>
+        </div>
+        <div class="actions">
+          <a href="{% url 'rename_list' todo_list.pk %}">Rename</a>
+          <a href="{% url 'delete_list' todo_list.pk %}">Delete</a>
+        </div>
       </li>
     {% endfor %}
   </ul>
 {% else %}
-  <p>You have no lists yet. Create your first one above!</p>
+  <p class="muted">You have no lists yet. Create your first one above!</p>
 {% endif %}
 {% endblock %}

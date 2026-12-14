@@ -4,7 +4,7 @@
 <p>This will also delete every item inside it. This cannot be undone.</p>
 <form method="post">
   {% csrf_token %}
-  <button type="submit">Yes, delete it</button>
+  <button type="submit" class="danger">Yes, delete it</button>
   <a href="{% url 'home' %}">No, go back</a>
 </form>
 {% endblock %}
