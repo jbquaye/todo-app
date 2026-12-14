@@ -12,7 +12,7 @@
   <ul>
     {% for todo_list in lists %}
       <li>
-        <strong>{{ todo_list.name }}</strong>
+        <strong><a href="{% url 'list_detail' todo_list.pk %}">{{ todo_list.name }}</a></strong>
         ({{ todo_list.open_count }} open)
         <a href="{% url 'rename_list' todo_list.pk %}">Rename</a>
         <a href="{% url 'delete_list' todo_list.pk %}">Delete</a>

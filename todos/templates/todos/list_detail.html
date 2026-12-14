@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{% url 'home' %}">&larr; All lists</a></p>
+<h1>{{ todo_list.name }}</h1>
+<p>{{ todo_list.open_count }} open</p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Add item</button>
+</form>
+
+{% if items %}
+  <ul>
+    {% for item in items %}
+      <li>
+        {% if item.is_done %}
+          <span style="text-decoration: line-through; color: gray;">{{ item.text }}</span>
+        {% else %}
+          {{ item.text }}
+        {% endif %}
+
+        <form method="post" action="{% url 'toggle_item' item.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">{% if item.is_done %}Mark not done{% else %}Mark done{% endif %}</button>
+        </form>
+
+        <a href="{% url 'edit_item' item.pk %}">Edit</a>
+
+        <form method="post" action="{% url 'delete_item' item.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No items yet. Add your first one above!</p>
+{% endif %}
+{% endblock %}
