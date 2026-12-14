@@ -1,5 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Welcome, {{ user.username }}!</h1>
-<p>Your lists will appear here.</p>
+<h1>My lists</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Create list</button>
+</form>
+
+{% if lists %}
+  <ul>
+    {% for todo_list in lists %}
+      <li>
+        <strong>{{ todo_list.name }}</strong>
+        ({{ todo_list.open_count }} open)
+        <a href="{% url 'rename_list' todo_list.pk %}">Rename</a>
+        <a href="{% url 'delete_list' todo_list.pk %}">Delete</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>You have no lists yet. Create your first one above!</p>
+{% endif %}
 {% endblock %}
